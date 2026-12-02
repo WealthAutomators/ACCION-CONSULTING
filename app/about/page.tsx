@@ -38,7 +38,7 @@ export default function AboutPage() {
               products.
             </p>
             <p className="mt-4">
-              Based in Mableton, Georgia, Accion focuses on office supplies, janitorial products,
+              Accion focuses on office supplies, janitorial products,
               breakroom essentials, technology accessories, furniture, and industrial goods. Our
               catalog is built for buyers who want clear pricing, carton-ready packs, and a
               straightforward shopping experience.

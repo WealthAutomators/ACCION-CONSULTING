@@ -1,4 +1,4 @@
-import { ProductReview, RatingBreakdown } from "@/types";
+import { Product, ProductReview, RatingBreakdown } from "@/types";
 
 const FIRST_NAMES = [
   "Sarah", "James", "Emily", "Michael", "Jessica", "David", "Amanda", "Robert",
@@ -9,23 +9,17 @@ const FIRST_NAMES = [
 
 const LAST_INITIALS = "ABCDEFGHJKLMNPRSTW";
 
-const REVIEW_PHOTOS = Array.from({ length: 8 }, (_, i) => `/reviews/review-${i + 1}.jpg`);
-
 const REVIEW_TITLES_5 = [
   "Absolutely love this",
-  "Best purchase I've made",
   "Exceeded my expectations",
   "Worth every penny",
   "Perfect quality",
-  "Will buy again",
   "Highly recommend",
   "Exactly what I needed",
   "Outstanding product",
   "My new favorite",
   "Couldn't be happier",
-  "Fantastic find",
   "Great value for the price",
-  "Surpassed expectations",
   "Works perfectly",
 ];
 
@@ -33,9 +27,9 @@ const REVIEW_TITLES_4 = [
   "Very good, minor issue",
   "Great overall",
   "Almost perfect",
-  "Good quality, slow shipping",
+  "Good quality, small learning curve",
   "Really nice, slightly smaller than expected",
-  "Solid purchase",
+  "Solid product",
   "Happy with it",
   "Good but not perfect",
 ];
@@ -48,35 +42,70 @@ const REVIEW_TITLES_3 = [
   "Not bad, not great",
 ];
 
+// Placeholders: {name} product name, {f1}/{f2} product features, {F1}/{F2} capitalized, {ctx} how it's used.
 const BODIES_5 = [
-  "Ordered this along with a few other items and everything arrived well-packaged. Quality is exactly what you'd expect from a premium marketplace. Already planning my next order.",
-  "I've compared prices across several sites and this was the best deal. Product works flawlessly and shipping was faster than expected. Very impressed with Accion.",
-  "Bought this as a gift and the recipient loved it. Packaging was neat, product feels premium, and it works exactly as described. Will definitely shop here again.",
-  "This has become a daily essential in our household. Build quality is solid, setup was easy, and it performs better than products I've paid twice as much for elsewhere.",
-  "Wasn't sure about ordering online but this exceeded all expectations. Arrived in two days, works perfectly out of the box, and customer support answered my pre-purchase questions quickly.",
-  "Third time ordering from Accion and they never disappoint. Consistent quality, fair prices, and reliable shipping every single time. Highly recommend.",
-  "The product photos don't do it justice — it's even better in person. Sturdy construction, thoughtful design details, and great value for what you get.",
-  "Perfect for what I needed. Easy to use, well-made, and the price point is very competitive. My whole family has been using it daily since it arrived.",
-  "I read a lot of reviews before buying and I'm glad I went with this one. Does everything it promises and then some. Five stars without hesitation.",
-  "Fast delivery, great packaging, and a product that actually lives up to the description. It's rare to find all three — Accion nailed it.",
-  "Replaced an older version of a similar product and this is a massive upgrade. Better materials, better performance, and it looks great too.",
-  "Ordered during a sale and still would have been happy at full price. Quality is top-notch and it integrated seamlessly into my daily routine.",
+  "I've used the {name} {ctx} for a few weeks now and it's held up really well. Highlights for me: {f1} and {f2}.",
+  "Exactly what I was looking for. {F1} — just as described, and {f2} is a nice bonus.",
+  "Replaced an older one with the {name} and it's a clear upgrade. Feels well made, and details like the {f2} make a real difference.",
+  "Simple to use from day one. What makes the {name} stand out: {f1}, {f2}, and solid build quality.",
+  "We use the {name} {ctx} almost every day. It feels sturdy, works exactly as described, and {f1} turned out to be genuinely useful.",
+  "Bought the {name} as a gift and ended up getting a second one for myself. {F1} sealed it for me.",
+  "Looks even better in person than in the photos. {F1} and {f2} both live up to the description.",
+  "Really impressed with the quality of the {name}. It's sturdy, easy to use {ctx}, and features like the {f1} work exactly as promised.",
 ];
 
 const BODIES_4 = [
-  "Really happy with this purchase overall. Product quality is great and it works as expected. Took an extra day to ship but arrived in good condition.",
-  "Good product for the price. Does what it's supposed to do well. Only minor complaint is the instruction manual could be clearer, but setup was still manageable.",
-  "Solid quality and fast delivery. Gave 4 stars instead of 5 because it's slightly smaller than I imagined from the photos, but functionally it's excellent.",
-  "Very pleased with the purchase. Works great and looks good. One small cosmetic imperfection on arrival but nothing that affects performance.",
-  "Good value and reliable performance. Would recommend to others. Shipping was a bit slower than the estimate but the product itself is worth the wait.",
-  "Nice product that meets expectations. Quality materials and decent packaging. Lost one star because I wish there were more color options available.",
+  "Really like the {name} overall. {F1} — excellent. Knocking one star only because it took a little getting used to.",
+  "Good quality and it does the job {ctx}. A bit smaller than I pictured, but features like the {f2} make up for it.",
+  "Solid product. {F1} and {f2} both work well; the included instructions could be a little clearer.",
+  "The {name} does what it promises, and {f1} is the highlight. A couple more color options would make it perfect.",
 ];
 
 const BODIES_3 = [
-  "It's fine for the price. Does the job but nothing particularly stood out. Shipping was quick which was a plus. Might look at alternatives next time.",
-  "Average product — works but I expected a bit more given the reviews. Might improve with more use. Customer service was helpful when I had questions.",
-  "Decent enough. Not bad quality but not amazing either. It serves its purpose. Would consider buying again if the price drops.",
+  "It's fine. Features like the {f1} work, but overall the {name} didn't stand out as much as I'd hoped.",
+  "Decent for the price. {F2} comes in handy, though the overall feel is a bit basic.",
+  "Works as described {ctx}, but nothing special. {F1} is the best part of it.",
 ];
+
+// Matched against the product's category slug, first match wins.
+const CATEGORY_CONTEXT: [RegExp, string[]][] = [
+  [/gaming/, ["during long gaming sessions", "on game nights"]],
+  [/kitchen|dining|food|entertain/, ["in the kitchen", "for weeknight dinners", "every morning"]],
+  [/bath|towel|robe/, ["in our bathroom", "after every shower"]],
+  [/pet/, ["for our dog", "for our pets"]],
+  [/baby/, ["in the nursery", "for our little one"]],
+  [/toy|educational|family|game/, ["with the kids", "on family nights"]],
+  [/beauty|personal/, ["in my morning routine", "in my evening routine"]],
+  [/wellness|fitness|health|sport|training|performance/, ["after workouts", "at the gym", "at the end of the day"]],
+  [/travel|road/, ["on every trip", "when I travel"]],
+  [/outdoor|camp|trail|weekend/, ["on weekend trips", "outdoors"]],
+  [/tech|electronic|computer|gadget/, ["at my desk", "around the house", "on my commute"]],
+  [/office|workspace|work|productivity|paper/, ["at my desk", "during long work days"]],
+  [/apparel|fashion|accessor|footwear|carry/, ["every day", "when I'm out"]],
+  [/janitorial|cleaning/, ["for weekly cleaning", "around the house"]],
+  [/tool|industrial|utility/, ["around the house", "on weekend projects"]],
+  [/home|living|decor|furniture|lighting|organization|storage/, ["around the house", "in our living room"]],
+];
+
+function contextsFor(categorySlug: string): string[] {
+  const slug = (categorySlug || "").toLowerCase();
+  for (const [pattern, contexts] of CATEGORY_CONTEXT) {
+    if (pattern.test(slug)) return contexts;
+  }
+  return ["every day", "around the house"];
+}
+
+function lowerFirst(text: string): string {
+  // Keep acronyms and model terms (LED, IPX5, BPA-free, 1080p) as written.
+  if (text.length > 1 && /[A-Z]/.test(text[0]) && /[a-z]/.test(text[1])) {
+    return text[0].toLowerCase() + text.slice(1);
+  }
+  return text;
+}
+
+function upperFirst(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 function hashString(str: string): number {
   let hash = 0;
@@ -104,12 +133,29 @@ function formatDate(daysAgo: number): string {
   return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
-export function generateReviewsForProduct(productId: string, productName: string): ProductReview[] {
+export function generateReviewsForProduct(product: Product): ProductReview[] {
+  const productId = product.id;
   const seed = hashString(productId);
   const rand = seededRandom(seed);
   const count = 12 + Math.floor(rand() * 9);
 
   const reviews: ProductReview[] = [];
+  const features = product.features && product.features.length > 0 ? product.features : [product.category];
+  const contexts = contextsFor(product.categorySlug);
+  const shortName = product.name.split(/,| - | \| | – | — /)[0].trim() || product.name;
+  const fill = (template: string): string => {
+    const i1 = Math.floor(rand() * features.length);
+    const i2 = features.length > 1 ? (i1 + 1 + Math.floor(rand() * (features.length - 1))) % features.length : i1;
+    const f1 = lowerFirst(features[i1]);
+    const f2 = lowerFirst(features[i2]);
+    return template
+      .replace(/\{name\}/g, shortName)
+      .replace(/\{F1\}/g, upperFirst(f1))
+      .replace(/\{F2\}/g, upperFirst(f2))
+      .replace(/\{f1\}/g, f1)
+      .replace(/\{f2\}/g, f2)
+      .replace(/\{ctx\}/g, pick(contexts, rand));
+  };
 
   const ratingDistribution: number[] = [];
   for (let i = 0; i < count; i++) {
@@ -133,17 +179,13 @@ export function generateReviewsForProduct(productId: string, productName: string
 
     if (rating >= 5) {
       title = pick(REVIEW_TITLES_5, rand);
-      body = pick(BODIES_5, rand);
+      body = fill(pick(BODIES_5, rand));
     } else if (rating >= 4) {
       title = pick(REVIEW_TITLES_4, rand);
-      body = pick(BODIES_4, rand);
+      body = fill(pick(BODIES_4, rand));
     } else {
       title = pick(REVIEW_TITLES_3, rand);
-      body = pick(BODIES_3, rand);
-    }
-
-    if (i === 0) {
-      body = `${body.split(".")[0]}. The ${productName.toLowerCase()} specifically has been great — ${body.split(".").slice(1).join(".").trim()}`;
+      body = fill(pick(BODIES_3, rand));
     }
 
     const daysAgo = Math.floor(rand() * 365) + 1;
@@ -159,7 +201,7 @@ export function generateReviewsForProduct(productId: string, productName: string
       date: formatDate(daysAgo),
       verified: rand() > 0.15,
       helpful: Math.floor(rand() * 48),
-      image: hasImage ? REVIEW_PHOTOS[Math.floor(rand() * REVIEW_PHOTOS.length)] : undefined,
+      image: hasImage && product.images && product.images.length > 0 ? product.images[Math.floor(rand() * product.images.length)] : undefined,
     });
   }
 

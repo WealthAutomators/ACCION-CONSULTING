@@ -95,7 +95,7 @@ function ReviewCard({
 
 export function ProductReviews({ product }: ProductReviewsProps) {
   const [reviews, setReviews] = useState<ProductReview[]>(() =>
-    generateReviewsForProduct(product.id, product.name)
+    generateReviewsForProduct(product)
   );
 
   const breakdown = getRatingBreakdown(reviews);

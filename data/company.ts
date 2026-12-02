@@ -6,13 +6,6 @@ export const company = {
     "Accion is your go-to source for quality office, cleaning, and household essentials — delivered fast and affordably.",
   email: "info@accionitconsulting.com",
   phone: "+1 (626) 375-1045",
-  address: {
-    street: "983 ANJUL DR SW",
-    city: "MABLETON",
-    state: "GA",
-    zip: "30126",
-    country: "United States",
-  },
   social: {
     facebook: "https://facebook.com/accionitconsulting",
     twitter: "https://twitter.com/accionit",
