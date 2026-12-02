@@ -13,7 +13,7 @@ export const testimonials: Testimonial[] = [
     name: "Priya Nair",
     rating: 5,
     text: "I've had the All-in-One Desktop Computer with Keyboard & Trackpad for about a month and use it on my commute. Highlights for me: workplace ready and bulk reorder friendly. Exactly as described.",
-    location: "Mableton, GA",
+    location: "Austin, TX",
   },
   {
     id: "3",
